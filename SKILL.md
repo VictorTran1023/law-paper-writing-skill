@@ -2,7 +2,7 @@
 name: chinese-law-paper-writing
 description: 用于中文法学期刊论文选题、写作、修改和引注核查；不用于专著、学位论文、合同、法律意见书、诉讼文书或个案咨询。涵盖CSSCI投稿、提纲、正文、摘要、引注体例与实质核验、Obsidian资料引用、目标期刊适配、需求拆解（五问）、材料边界、推理链审查、文献综述、审读反馈落实、正文改写、行文生硬问题及论文版本管理。
 metadata:
-  version: "1.6.1"
+  version: "1.7"
 ---
 
 # 中国法学论文写作
@@ -32,7 +32,7 @@ metadata:
 - 执行完整流程、选题、提纲、起草或修改时，读取 [workflow.md](references/workflow.md)。
 - 需求模糊、开始新项目或用户未说明研究思路时，读取 [requirement-decomposition.md](references/requirement-decomposition.md)。
 - 提纲、起草或实质改稿时，读取 [argumentation-diagnostics.md](references/argumentation-diagnostics.md) 的“按命题检查理由”部分；检查增量、框架、章节、引言、文献综述或审稿意见时，再读取对应部分。专项检查按所涉命题和材料触发，不要求每篇论文加入比较法、案例实证或证明责任。
-- 起草正文、修改表达或处理“AI味”反馈时，读取 [legal-prose.md](references/legal-prose.md)；局部任务只处理指定范围，不扩展成全文审核。
+- 起草正文、修改表达或处理“AI味”反馈时，读取 [legal-prose.md](references/legal-prose.md)（支持 Python 时可配合只读脚本 `scripts/ai_trace_lint.py` 做定量初筛）；局部任务只处理指定范围，不扩展成全文审核。
 - 使用法律规范、案例、政策、数据或学术文献时，读取 [evidence-and-legal-validity.md](references/evidence-and-legal-validity.md)。
 - 起草正文、补引注、生成全文或执行引用审核时，必须读取 [citation-integrity.md](references/citation-integrity.md)。
 - 书写或核对引注格式时，读取 [citation-format.md](references/citation-format.md)；涉及外文文献的，同时读取 [citation-format-foreign.md](references/citation-format-foreign.md)。
@@ -176,4 +176,7 @@ metadata:
 - 支持具体观点的引注只标整篇论文的起止页码；
 - 未核对条约或规范全文便凭常识推定存在常见条款，或将新闻通稿中的各方表态拔高为“达成共识”；
 - 改稿压缩或润色时合并独立法条款项、混拼不同样本分母，或在有出处的半句旁添入无依据判断却共用同一脚注；
-- 未核对案件实际适用的条文与真实争点，将适用拟制规定或特殊列举条款的裁判移作一般构成要件条款的例证。
+- 未核对案件实际适用的条文与真实争点，将适用拟制规定或特殊列举条款的裁判移作一般构成要件条款的例证；
+- 用“值得注意的是”“学界普遍认为”稀释立场与学术争议，堆砌无递进作用的模板连接词、整齐对称句式、生硬单字标点或“只列考量因素不给区分标准”的空洞分析；
+- 将作者自己的评价或审查推演夹在所引法条、文献内容与段末引注标号之间，或将原作者转述的他人观点错误归属于原作者本人；
+- 对核心争点法条仅在脚注挂条文号或仅作笼统转述，逃避将关键法条原文放入正文展开规范拆解。

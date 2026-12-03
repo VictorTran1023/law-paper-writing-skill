@@ -29,11 +29,11 @@
   <a href="#检验与能力边界">检验与边界</a>
 </p>
 
-## 当前版本：1.6.1
+## 当前版本：1.7
 
-本版在 1.6 引注实质忠实度逆向核验基础上，细化**多库资料清点、案例条款对应与改稿引注核验**：补充报缺料前四类资料清点与缺口状态区分、Obsidian 笔记库与独立原件目录双库检索及自建概念页禁入脚注、案例实际适用条文核对（防拟制条款与一般要件跨款混借）、无明文条文的学理型审阅建议改写为“本文主张”并处理竞争解释、“前注”按内容匹配防错位与版权页版次核验，以及有底稿时 DOCX 版式沿用要求。**各项规则仍按实际材料触发，保护整书概括提及不标页码（手册第48条）、规范参照论证与局部修改边界。**
+本版在 1.6.1 引注实质核验与多库边界基础上，系统强化**生成式写作痕迹清除、核心法条原文规范拆解与改稿三读三查防漏规程**：新增立场稀释语与万金油套句清理、模板连接词“删词检验法”与段尾三类新信息标准、生硬单字标点与冗余国号分寸、“只列考量因素缺区分标准”拦截、综述研究断裂点梳理、二次转引错归原作者防范、引注标号右边界校准（禁在注号前穿插作者自评）、核心争点法条关键原文入正文拆解（不因顾虑复制比而改作空泛转述），并配套纯标准库只读初筛脚本 `scripts/ai_trace_lint.py`。**各项规则保护法条文献直接引语、涉外法域区分、双边条约全称与外围规范简明转述。**
 
-发布与验证范围见 [1.6.1 说明](docs/releases/1.6.1.md) 和 [更新记录](CHANGELOG.md)，下载见 [v1.6.1 Release](https://github.com/VictorTran1023/law-paper-writing-skill/releases/tag/v1.6.1)；先前版本说明见 [1.6 说明](docs/releases/1.6.md) 与 [1.5 说明](docs/releases/1.5.md)。历史版本1.4.2曾重写历史，**重写前的旧克隆不要直接合并或推回**；升级仍须先读 [历史重写与迁移说明](docs/history-rewrite-1.4.2.md)。
+发布与验证范围见 [1.7 说明](docs/releases/1.7.md) 和 [更新记录](CHANGELOG.md)，下载见 [v1.7 Release](https://github.com/VictorTran1023/law-paper-writing-skill/releases/tag/v1.7)；先前版本说明见 [1.6.1 说明](docs/releases/1.6.1.md)、[1.6 说明](docs/releases/1.6.md) 与 [1.5 说明](docs/releases/1.5.md)。历史版本1.4.2曾重写历史，**重写前的旧克隆不要直接合并或推回**；升级仍须先读 [历史重写与迁移说明](docs/history-rewrite-1.4.2.md)。
 
 ## 为什么使用
 
@@ -144,7 +144,7 @@ git clone https://github.com/VictorTran1023/law-paper-writing-skill.git \
 
 ### 已经安装过，怎样更新
 
-**从1.4.2历史重写前的旧克隆升级到1.6.1**：先按 [迁移说明](docs/history-rewrite-1.4.2.md) 保留旧目录并在新目录重新克隆，不直接运行下面的普通快进更新流程，也不合并旧分支。若要固定使用特定发布版，可按 [1.6.1说明](docs/releases/1.6.1.md)（或历史 [1.6说明](docs/releases/1.6.md)、[1.5说明](docs/releases/1.5.md)）克隆对应标签。
+**从1.4.2历史重写前的旧克隆升级到1.7**：先按 [迁移说明](docs/history-rewrite-1.4.2.md) 保留旧目录并在新目录重新克隆，不直接运行下面的普通快进更新流程，也不合并旧分支。若要固定使用特定发布版，可按 [1.7说明](docs/releases/1.7.md)（或历史 [1.6.1说明](docs/releases/1.6.1.md)、[1.6说明](docs/releases/1.6.md)、[1.5说明](docs/releases/1.5.md)）克隆对应标签。
 
 对于已经迁移到干净历史、且技能目录通过 `git clone` 创建的副本，在实际安装目录执行以下命令。路径应指向包含 `SKILL.md` 的仓库目录；更新另一个开发副本不会自动更新已安装版本。
 
@@ -356,6 +356,8 @@ law-paper-writing-skill/
 │       ├── claim-evidence-matrix.md  # 论点证据与章节衔接
 │       ├── revision-response.md      # 审稿反馈落实
 │       └── …                         # 项目卡、来源登记与检查清单
+├── scripts/
+│   └── ai_trace_lint.py              # 生成式表达痕迹与滞后挂注只读初筛（纯标准库）
 ├── evals/
 │   ├── pressure-tests.md             # 边界压力测试
 │   ├── argumentation-cases.md         # 论证诊断与避免误判的场景
@@ -363,12 +365,14 @@ law-paper-writing-skill/
 │   ├── review-feedback-cases.md      # 审读反馈固化新增场景
 │   ├── citation-format-cases.md      # 引注格式体例场景
 │   ├── citation-fidelity-cases.md    # 引注实质忠实度与改稿防失真场景
+│   ├── ai-writing-trace-cases.md     # AI写作痕迹清除、规范分析与引注边界场景
 │   ├── writing-inputs.md             # 独立写作任务与封闭材料
 │   ├── writing-evaluation.md         # 对照方法与评阅规则
 │   ├── 2026-09-18-writing-review.md   # 本轮实际运行记录与局限
 │   └── 2026-09-09-review.md           # 早期检验方法、结果与限制
 ├── docs/
-│   ├── releases/1.6.1.md             # 本版变化、验证范围与升级方式
+│   ├── releases/1.7.md               # 本版变化、验证范围与升级方式
+│   ├── releases/1.6.1.md             # 1.6.1变化与验证说明
 │   ├── releases/1.6.md               # 1.6变化与验证说明
 │   ├── releases/1.5.md               # 1.5变化与验证说明
 │   ├── history-rewrite-1.4.2.md       # 旧历史迁移注意事项
@@ -412,9 +416,9 @@ gh auth status
 
 ## 检验与能力边界
 
-当前场景文件包括：[24个论证诊断场景](evals/argumentation-cases.md)（A1—A24）、[24个审读反馈场景](evals/review-feedback-cases.md)（H1—H24）、[16个引注实质忠实度与防失真场景](evals/citation-fidelity-cases.md)（C1—C16）、[9个边界压力场景](evals/pressure-tests.md)、[6个通用规则场景](evals/generic-fusion-cases.md)及[8个引注格式场景](evals/citation-format-cases.md)。这些是可复用的题面与观察标准，数量不等于单版全部实际重跑的数量。
+当前场景文件包括：[24个论证诊断场景](evals/argumentation-cases.md)（A1—A24）、[24个审读反馈场景](evals/review-feedback-cases.md)（H1—H24）、[16个引注实质忠实度与防失真场景](evals/citation-fidelity-cases.md)（C1—C16）、[10个AI写作痕迹与引注边界场景](evals/ai-writing-trace-cases.md)（T1—T10）、[9个边界压力场景](evals/pressure-tests.md)、[6个通用规则场景](evals/generic-fusion-cases.md)及[8个引注格式场景](evals/citation-format-cases.md)。这些是可复用的题面与观察标准，数量不等于单版全部实际重跑的数量。
 
-1.6.1新增 C13—C16 共4个合成场景（3个失真识别场景与1个合理写法防误判场景），完成静态链接、脱敏检查与独立只读子会话盲测核验，详细范围与局限见 [1.6.1发布与验证说明](docs/releases/1.6.1.md)。1.6新增 C1—C12 共12个合成场景（9个失真识别场景与3个合理写法防误判场景），完成静态链接与边界检查及独立只读子会话 C1—C12 盲测核验，详细范围与局限见 [1.6发布与验证说明](docs/releases/1.6.md)。
+1.7新增 T1—T10 共10个合成场景（8个问题识别场景与2个合理写法防误判场景）及只读初筛脚本验证，完成静态链接、脱敏检查与两路独立只读子会话复核，详细范围与局限见 [1.7发布与验证说明](docs/releases/1.7.md)。1.6.1新增 C13—C16 共4个合成场景（3个失真识别场景与1个合理写法防误判场景），完成静态链接、脱敏检查与独立只读子会话盲测核验，详细范围与局限见 [1.6.1发布与验证说明](docs/releases/1.6.1.md)。1.6新增 C1—C12 共12个合成场景（9个失真识别场景与3个合理写法防误判场景），完成静态链接与边界检查及独立只读子会话 C1—C12 盲测核验，详细范围与局限见 [1.6发布与验证说明](docs/releases/1.6.md)。
 
 1.5新增16个场景，实际执行首轮57案及三轮定向重测，累计58个不同合成场景、71份答复、6个同模型新会话。首轮52通过、5部分通过；遗漏经修正和重测后均取得通过记录，最后3案边界检查通过。该结果按不同修正快照的逐案记录汇总，**不是最终快照全量重跑，也不是多模型稳定性验证**。详细阶段、未测范围及局限见 [1.5发布与验证说明](docs/releases/1.5.md)。
 
